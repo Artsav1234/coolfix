@@ -161,9 +161,10 @@ def make_scrim(y0,y1,amax,soft=140):
     return Image.fromarray(arr)
 
 # ---------- render ----------
-def render(src,out,dur,overlay,start=0.0,speed=1.0,scrim=None,scrim_t=(0.1,0.7),audio_fade=0.3,still=None):
-    cap=cv2.VideoCapture(src); fr=[]
-    while True:
+def render(src,out,dur,overlay,start=0.0,speed=1.0,scrim=None,scrim_t=(0.1,0.7),audio_fade=0.3,still=None,audio=True,bg=(18,20,22)):
+    cap=cv2.VideoCapture(src) if src else None; fr=[]
+    if src is None: fr=[np.full((H,W,3),bg[::-1],np.uint8)]
+    while cap is not None:
         ok,f=cap.read()
         if not ok: break
         if f.shape[:2]!=(H,W):
@@ -189,9 +190,14 @@ def render(src,out,dur,overlay,start=0.0,speed=1.0,scrim=None,scrim_t=(0.1,0.7),
     while sp>2.0: chain.append("atempo=2.0"); sp/=2.0
     chain.append(f"atempo={sp:.4f}")
     af=",".join(chain)+f",afade=t=out:st={dur-audio_fade:.2f}:d={audio_fade}"
-    enc=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1080x1920","-r","30","-i","-",
+    if audio and src:
+        cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1080x1920","-r","30","-i","-",
         "-ss",str(start),"-i",src,"-filter_complex",f"[1:a]{af}[a]","-map","0:v","-map","[a]","-t",str(dur),
-        "-c:v","libx264","-crf","16","-preset","slow","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart",out],stdin=subprocess.PIPE)
+        "-c:v","libx264","-crf","16","-preset","slow","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart",out]
+    else:
+        cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1080x1920","-r","30","-i","-","-t",str(dur),
+        "-c:v","libx264","-crf","16","-preset","slow","-pix_fmt","yuv420p","-movflags","+faststart",out]
+    enc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
     for i in range(N):
         enc.stdin.write(np.array(frame(i).convert("RGB")).tobytes())
     enc.stdin.close(); enc.wait()
