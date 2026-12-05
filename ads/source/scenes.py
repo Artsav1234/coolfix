@@ -78,13 +78,13 @@ def pill(text,x,y,dark=True):
     w=t.w+68; h=62
     return t,w,h
 
-def package(video,dur,label,price,desc,items,y0,scrim_a,note=None,badge=None,speed=1.0,start=0.0,final=None):
+def package(video,dur,label,price,desc,items,y0,scrim_a,note=None,badge=None,speed=1.0,start=0.0,final=None,extra=None):
     lf=MONO_R(30)
     lab=Txt(label,lf,LEFT,y0+42,track=8.5)
     pre,numt,suf=price_block("ОТ",price,y0+310)
     df=F(IN+"Inter-Regular.otf",38)
     dl=desc if isinstance(desc,(list,tuple)) else wrap(desc,df,900)
-    dls=[Txt(l,df,LEFT,y0+388+k*50,shadow=True,fill=SOFT) for k,l in enumerate(dl)]
+    dls=[Txt(l,df,LEFT,y0+388+k*50,shadow=True,fill=WHITE) for k,l in enumerate(dl)]
     card_y=y0+388+(len(dl)-1)*50+90
     glass,rows,ch=card_rows(items,card_y)
     ptxt,pw,ph=pill("ЧТО ВХОДИТ В ПАКЕТ:",0,0)
@@ -136,7 +136,9 @@ def package(video,dur,label,price,desc,items,y0,scrim_a,note=None,badge=None,spe
                 rect(b,80,note_bar[1],86,note_bar[1]+note_bar[2]*p,RED)
                 for k,nl_ in enumerate(notes): nl_.fade(b,eo(seg(t,s+0.1+0.12*k,0.6)),rise=14)
         if final: final['draw'](b,t)
-    return dict(src=video,dur=dur,start=start,speed=speed,overlay=ov,scrim=make_scrim(330,1480,scrim_a))
+    sc=make_scrim(330,1480,scrim_a)
+    if extra: sc=Image.alpha_composite(sc,make_scrim(*extra))
+    return dict(src=video,dur=dur,start=start,speed=speed,overlay=ov,scrim=sc)
 
 def scene3():
     items=[("tape",["Замеры и варианты","планировки"]),("layers",["Планы мебели, полов,","потолков, света и сантехники"]),
@@ -149,7 +151,7 @@ def scene4():
     items=[("monitor",["3D-визуализации","всех помещений"]),("calendar",["2 выезда на объект","(по 8 часов)"]),
            ("swatch",["Подбор материалов","в салонах (до 8 часов)"]),("helmet",["Консультации для строителей","по проекту"])]
     return package(S+"v4.mov",6.5,"ПАКЕТ 02 — STANDARD","19",["Всё из пакета Basic, плюс 3D-визуализация","и поддержка на ремонте."],
-        items,y0=360,scrim_a=0.34,speed=8.0/6.5,badge="ВЫБИРАЮТ ЧАЩЕ")
+        items,y0=360,scrim_a=0.50,speed=8.0/6.5,badge="ВЫБИРАЮТ ЧАЩЕ",extra=(700,880,0.55,90))
 
 def scene5():
     items=[("clip",["Авторский надзор","и контроль качества работ"]),("helmet",["Проверка каждого","этапа ремонта"]),
