@@ -45,7 +45,7 @@ def scene2():
         line_h(b,LEFT,RIGHT,985,eo(seg(t,1.05,0.80),3),a=120)
         line_h(b,LEFT,RIGHT,1385,eo(seg(t,1.30,0.80),3),a=110)
         han.fade(b,eo(seg(t,1.55,0.5)),rise=12); pr.fade(b,eo(seg(t,1.65,0.5)),rise=12)
-    return dict(src=S+"v2.mov",dur=3.0,start=0,speed=5.0/3.0,overlay=ov,scrim=make_scrim(560,1460,0.30))
+    return dict(src=S+"v2.mov",dur=3.0,start=0,speed=1.0,overlay=ov,scrim=make_scrim(560,1460,0.30))
 
 # ======================= package scenes =======================
 def price_block(prefix,num,baseline,x=LEFT):
