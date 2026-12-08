@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>MIK video overlays</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent!important;overflow:hidden}
+body{font-family:Garet,sans-serif;color:#fff}
+.k{position:absolute;background:#000}
+/* frame: 32px border, top slab 250 / bottom slab 300 (Instagram UI safe zones) */
+.band{position:absolute;left:32px;width:1016px;background:#000;color:#fff;padding:0 44px;display:flex;flex-direction:column;justify-content:center}
+.eb{font-weight:900;font-size:26px;letter-spacing:.16em;text-transform:uppercase;color:#E8E8E8;margin-bottom:22px;line-height:1.3}
+.hd{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.96}
+.hd span,.hero{display:block;white-space:nowrap}
+.hero{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;margin-bottom:14px}
+.o{color:#FF3B00}
+.sb{font-weight:400;font-size:32px;line-height:1.3;color:#E8E8E8;margin-top:26px;max-width:900px}
+.lb{font-weight:900;font-size:26px;letter-spacing:.16em;text-transform:uppercase;color:#E8E8E8;margin-top:26px;line-height:1.3}
+/* end card */
+.card{position:absolute;left:32px;top:250px;width:1016px;height:1080px;background:#F4F4F4;color:#000;padding:56px 44px;display:flex;flex-direction:column}
+.card .eb{color:#000;margin-bottom:20px;font-size:30px}
+.card .hd span{color:#000}
+.card .logo{width:480px;height:480px;display:block;margin:auto}
+.cta{position:absolute;left:32px;top:1330px;width:1016px;height:290px;background:#000;color:#fff;padding:0 44px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.cta b{font-weight:900;font-size:50px;text-transform:uppercase;letter-spacing:-.01em;line-height:1.1}
+.tag{display:inline-block;background:#FF3B00;color:#000;padding:0 14px}
+.cta .h{font-weight:900;font-size:34px;letter-spacing:.06em}
+</style></head><body>
+<div id="root"></div>
+<script>
+const S=new URLSearchParams(location.search).get('s');
+const BANDS={
+ 1:{top:250,h:740,html:`<div class="hero o" data-fit>90 м².</div><div class="hd" data-g data-max="104"><span>и ни одного</span><span>случайного</span><span>решения.</span></div><div class="lb">Дизайн-проект квартиры в Кишинёве.</div>`},
+ 2:{top:530,h:520,html:`<div class="eb">Нестандартная планировка?</div><div class="hd" data-g><span>пространство</span><span>работает</span><span class="o">на вас.</span></div><div class="sb">Грамотная планировка и продуманная расстановка мебели.</div>`},
+ 3:{top:250,h:430,html:`<div class="eb">Не просто красивый интерьер.</div><div class="hd" data-g><span class="o">функциональность</span><span>в каждой детали.</span></div><div class="sb">Эргономика, хранение и продуманные бытовые решения.</div>`},
+ 4:{top:250,h:480,html:`<div class="hd" data-g><span>больше</span><span class="o">возможностей.</span></div><div class="lb">Без лишних метров.</div><div class="sb" style="margin-top:14px">Продуманная конфигурация санузлов и организация пространства.</div>`},
+ 5:{top:690,h:450,html:`<div class="hd" data-g><span>эстетика без</span><span class="o">переплаты.</span></div><div class="sb">Материалы, которые создают дорогой образ интерьера.</div>`},
+ 6:{top:250,h:380,html:`<div class="hd" data-g><span>каждый метр.</span><span class="o">каждая деталь.</span></div><div class="sb">С заботой о вашем комфорте.</div>`},
+};
+let h='';
+if(S==='0'){
+  h=`<div class="k" style="left:0;top:0;width:1080px;height:250px"></div><div class="k" style="left:0;top:1620px;width:1080px;height:300px"></div><div class="k" style="left:0;top:0;width:32px;height:1920px"></div><div class="k" style="right:0;top:0;width:32px;height:1920px"></div>`;
+}else if(S==='7'){
+  h=`<div class="card"><div class="eb">Планируете ремонт?</div><div class="hd" data-g data-max="96"><span>начните с</span><span>грамотного</span><span>дизайн-проекта.</span></div><img class="logo" src="assets/logo-square-black.png"></div>`;
+}else if(S==='8'){
+  h=`<div class="cta"><b>Напишите <span class="tag">«проект»</span> в Direct.</b><div class="h">@mikdesign.workshop</div></div>`;
+}else{
+  const b=BANDS[S];h=`<div class="band" style="top:${b.top}px;height:${b.h}px">${b.html}</div>`;
+}
+document.getElementById('root').innerHTML=h;
+function fit(){
+  const groups={};
+  document.querySelectorAll('[data-g]').forEach(g=>{
+    const av=g.parentElement.clientWidth-parseFloat(getComputedStyle(g.parentElement).paddingLeft)*2;
+    g.style.fontSize='100px';let w=0;g.querySelectorAll('span').forEach(s=>{s.style.display='inline-block';w=Math.max(w,s.getBoundingClientRect().width);s.style.display='block'});
+    let fs=100*av/w;const mx=parseFloat(g.dataset.max||'120');g.style.fontSize=Math.min(mx,Math.floor(fs*10)/10)+'px';
+  });
+  document.querySelectorAll('[data-fit]').forEach(el=>{
+    const p=el.parentElement,av=p.clientWidth-parseFloat(getComputedStyle(p).paddingLeft)*2;
+    el.style.alignSelf='flex-start';el.style.display='inline-block';el.style.fontSize='100px';const w=el.getBoundingClientRect().width;
+    el.style.fontSize=Math.floor(100*av/w*10)/10+'px';el.style.display='block';el.style.alignSelf='stretch';
+  });
+}
+document.fonts.load('900 40px Garet').then(()=>document.fonts.load('400 40px Garet')).then(()=>document.fonts.ready).then(()=>{fit();window.__ready=true});
+</script></body></html>
