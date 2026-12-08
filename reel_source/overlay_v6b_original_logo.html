@@ -14,7 +14,7 @@
 
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
 #bg{position:absolute;inset:0;width:1080px;height:1920px;display:none}
-#veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,13,.66),rgba(22,17,13,.58) 55%,rgba(22,17,13,.66));opacity:0}
+#veil{position:absolute;inset:0;background:rgba(247,243,237,.6);opacity:0}
 .sc{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
 .scrim{position:absolute;left:0;top:0;width:1080px;opacity:0}
 .blk{position:absolute;color:#fff;-webkit-font-smoothing:antialiased;text-shadow:0 2px 20px rgba(0,0,0,.28)}
@@ -34,6 +34,8 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .logo{width:600px;height:600px;box-sizing:border-box;border:7px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin:0 auto;color:#fff}
 .logo span{display:block;white-space:nowrap;line-height:.9;font-family:MS,sans-serif;font-weight:800;letter-spacing:-.03em}
 .i.logo{border:0!important;width:640px!important;height:640px!important;display:block!important;box-sizing:content-box!important}
+.blk.end{color:#1a1612;text-shadow:none}
+.blk.end .ac{color:#D0643A}
 .logoimg{display:block;width:640px;height:640px;margin:0 auto}
 </style></head><body><img id="bg"><div id="veil"></div><div id="root"></div>
 <script>
@@ -55,10 +57,10 @@ function build(){
  SC.forEach((s,i)=>{s.t0=B[i];s.t1=B[i+1];
   const wrap=document.createElement('div');wrap.className='sc';
   const scrim=document.createElement('div');scrim.className='scrim';
-  const blk=document.createElement('div');blk.className='blk';
+  const blk=document.createElement('div');blk.className='blk'+(s.end?' end':'');
   Object.assign(blk.style,{left:s.end?'0px':'70px',top:(s.end?262:(s.y||250))+'px',width:s.end?'1080px':MAXW+'px'});
   s.els=s.it.map(([cls,txt,d,st])=>{const e=document.createElement('div');e.className='i '+cls;e.style.cssText=(st&&st!=='z')?st:'';
-   if(cls==='logo'){e.innerHTML='<img class="logoimg" src="assets/logo-user-white.png">'}
+   if(cls==='logo'){e.innerHTML='<img class="logoimg" src="assets/logo-square-dark-transparent.svg">'}
    else if(cls==='cta')e.innerHTML=txt;else e.innerHTML=txt.replace(/\[\[(.+?)\]\]/g,'<span class="ac">$1</span>');
    blk.appendChild(e);return e});
   wrap.appendChild(scrim);wrap.appendChild(blk);root.appendChild(wrap);wrap.style.display='block';s.wrap=wrap;s.blk=blk;s.scrim=scrim;
