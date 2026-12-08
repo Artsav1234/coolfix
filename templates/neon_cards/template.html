@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Неоновые карточки — Reels 1080×1920</title>
+<!--
+  Шаблон «неоновые карточки». Открой в браузере — увидишь демо в живую.
+  Для рендера в MP4: python3 templates/neon_cards/render.py config.json
+  render.py подставляет конфиг вместо строки CONFIG ниже и снимает кадры.
+  Анимации — обычный CSS; при рендере время двигается вручную через seek(t),
+  поэтому каждый кадр одинаковый при любом повторном запуске.
+-->
+<style>
+  :root {
+    --bg: #07070C; --text: #F4F4F8; --muted: #A7A7B8;
+    --font-bold: "Golos Text"; --font-regular: "Golos Text"; --font-mono: "JetBrains Mono";
+    --safe-top: 250px; --safe-bottom: 420px; --safe-left: 72px; --safe-right: 150px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font-regular), "Inter", "Segoe UI", "DejaVu Sans", sans-serif; color: var(--text); }
+  .stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+  /* фон: тонкая сетка + два медленно плывущих световых пятна */
+  .grid { position: absolute; inset: 0; opacity: .14;
+    background-image: linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px);
+    background-size: 90px 90px; mask-image: radial-gradient(ellipse at 50% 45%, #000 30%, transparent 75%); }
+  .blob { position: absolute; width: 900px; height: 900px; border-radius: 50%; filter: blur(140px); opacity: .32; }
+  .blob.a { background: var(--c0); left: -300px; top: 200px; animation: drift-a var(--dur) linear both; }
+  .blob.b { background: var(--c1); right: -320px; top: 1000px; animation: drift-b var(--dur) linear both; }
+  @keyframes drift-a { to { transform: translate(220px, 260px) scale(1.15); } }
+  @keyframes drift-b { to { transform: translate(-200px, -240px) scale(1.1); } }
+
+  .content { position: absolute; left: var(--safe-left); right: var(--safe-right);
+    top: var(--safe-top); bottom: var(--safe-bottom); display: flex; flex-direction: column; gap: 34px; }
+  .kicker { font-family: var(--font-mono), "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 26px;
+    letter-spacing: .18em; color: var(--muted); text-transform: uppercase; animation: up .7s cubic-bezier(.2,.8,.2,1) both; }
+  h1 { font-family: var(--font-bold), "Golos Text", "Inter", "DejaVu Sans", sans-serif; font-weight: 800;
+    font-size: var(--title-size, 86px); line-height: 1.04; letter-spacing: -.01em; animation: up .8s cubic-bezier(.2,.8,.2,1) .15s both; }
+  h1 em { font-style: normal; color: var(--c0); text-shadow: 0 0 8px color-mix(in srgb, var(--c0) 60%, transparent), 0 0 34px color-mix(in srgb, var(--c0) 45%, transparent); }
+
+  .cards { display: flex; flex-direction: column; gap: 26px; margin-top: 8px; }
+  .card { position: relative; display: flex; gap: 28px; align-items: flex-start; padding: 30px 34px;
+    border-radius: 26px; background: rgba(14,14,24,.72); border: 2px solid var(--c);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.04) inset, 0 0 22px -2px var(--c), 0 0 60px -10px var(--c);
+    animation: up .75s cubic-bezier(.2,.8,.2,1) var(--d) both, neon-on .9s steps(1, end) var(--d) both,
+               breathe 2.8s ease-in-out calc(var(--d) + .9s) infinite; }
+  .num { flex: none; font-family: var(--font-mono), "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 30px; font-weight: 700;
+    color: var(--c); text-shadow: 0 0 12px var(--c); padding-top: 6px; }
+  .card h2 { font-family: var(--font-bold), "Golos Text", "DejaVu Sans", sans-serif; font-size: 48px; line-height: 1.1; font-weight: 800; }
+  .card p { margin-top: 10px; font-size: 32px; line-height: 1.32; color: var(--muted); }
+
+  .cta { margin-top: auto; align-self: flex-start; font-family: var(--font-bold), "Golos Text", "DejaVu Sans", sans-serif;
+    font-size: 44px; font-weight: 800; padding: 22px 34px; border-radius: 999px; color: #0A0A0A; background: var(--c0);
+    box-shadow: 0 0 30px var(--c0), 0 0 80px -10px var(--c0); animation: pop .6s cubic-bezier(.2,1.4,.4,1) var(--d) both; }
+
+  @keyframes up { from { opacity: 0; transform: translateY(46px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  /* неон «зажигается»: пара коротких миганий рамки, как у настоящей трубки */
+  @keyframes neon-on {
+    0%   { border-color: rgba(255,255,255,.08); box-shadow: none; }
+    18%  { border-color: var(--c); box-shadow: 0 0 22px -2px var(--c); }
+    30%  { border-color: rgba(255,255,255,.08); box-shadow: none; }
+    48%  { border-color: var(--c); box-shadow: 0 0 22px -2px var(--c), 0 0 60px -10px var(--c); }
+    100% { border-color: var(--c); }
+  }
+  @keyframes breathe { 50% { box-shadow: 0 0 0 1px rgba(255,255,255,.04) inset, 0 0 30px 0 var(--c), 0 0 90px -6px var(--c); } }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="grid"></div><div class="blob a"></div><div class="blob b"></div>
+  <div class="content" id="content"></div>
+</div>
+<script>
+const DEFAULT = {
+  duration: 10, kicker: "MIK DESIGN WORKSHOP", title: "3 вопроса до <em>ремонта</em>",
+  colors: ["#FF3B00", "#00E5FF", "#B6FF3B", "#FF3BD4"], bg: "#07070C",
+  cards: [
+    { title: "Сколько стоит проект?", text: "Дизайн-проект — от 900 €, точная цена после замера." },
+    { title: "Сколько это займёт?", text: "Планировка за 48 часов, полный проект — 3–5 недель." },
+    { title: "Что я получу?", text: "Чертежи, визуализации, смету и авторский надзор." }
+  ],
+  cta: "Пришлите план в Direct", start: 0.9, step: 0.9
+};
+const CONFIG = /*CONFIG*/null;
+const C = Object.assign({}, DEFAULT, CONFIG || {});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// в заголовке разрешён только <em>…</em> для акцента
+const titleHtml = s => esc(s).replace(/&lt;em&gt;/g, "<em>").replace(/&lt;\/em&gt;/g, "</em>");
+
+const root = document.documentElement.style;
+root.setProperty("--bg", C.bg);
+root.setProperty("--dur", C.duration + "s");
+C.colors.forEach((c, i) => root.setProperty("--c" + i, c));
+if (C.title_size) root.setProperty("--title-size", C.title_size + "px");
+for (const k of ["top", "bottom", "left", "right"]) if (C.safe && C.safe[k] != null) root.setProperty("--safe-" + k, C.safe[k] + "px");
+if (C.fonts) {  // {bold: url, regular: url, mono: url}
+  let css = "";
+  for (const [k, url] of Object.entries(C.fonts)) if (url) {
+    css += `@font-face{font-family:"cfg-${k}";src:url("${url}");}`;
+    root.setProperty("--font-" + k, `"cfg-${k}"`);
+  }
+  const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+}
+
+let html = `<div class="kicker">${esc(C.kicker || "")}</div><h1>${titleHtml(C.title || "")}</h1><div class="cards">`;
+C.cards.forEach((c, i) => {
+  const col = c.color || C.colors[i % C.colors.length];
+  const d = (C.start + i * C.step).toFixed(2);
+  html += `<div class="card" style="--c:${esc(col)};--d:${d}s"><div class="num">${String(i + 1).padStart(2, "0")}</div>`
+        + `<div><h2>${esc(c.title)}</h2>${c.text ? `<p>${esc(c.text)}</p>` : ""}</div></div>`;
+});
+html += `</div>`;
+if (C.cta) html += `<div class="cta" style="--d:${(C.start + C.cards.length * C.step + 0.3).toFixed(2)}s">${esc(C.cta)}</div>`;
+document.getElementById("content").innerHTML = html;
+
+// Покадровое управление для render.py: останавливаем все анимации и ставим время вручную.
+window.seek = t => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; } };
+window.ready = () => document.fonts.ready.then(() => true);
+</script>
+</body>
+</html>

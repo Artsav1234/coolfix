@@ -1,0 +1,18 @@
+{
+  "out": "../out/neon_cards_demo.mp4",
+  "duration": 9,
+  "kicker": "MIK DESIGN WORKSHOP",
+  "title": "3 вопроса до <em>ремонта</em>",
+  "title_size": 86,
+  "bg": "#07070C",
+  "colors": ["#FF3B00", "#00E5FF", "#B6FF3B"],
+  "fonts": {"bold": null, "regular": null, "mono": null},
+  "start": 0.9,
+  "step": 0.9,
+  "cards": [
+    {"title": "Сколько стоит проект?", "text": "Дизайн-проект — от 900 €, точная цена после замера."},
+    {"title": "Сколько это займёт?", "text": "Планировка за 48 часов, полный проект — 3–5 недель."},
+    {"title": "Что я получу?", "text": "Чертежи, визуализации, смету и авторский надзор.", "color": "#FF3BD4"}
+  ],
+  "cta": "Пришлите план в Direct"
+}
