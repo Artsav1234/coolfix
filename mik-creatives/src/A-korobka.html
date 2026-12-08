@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>MIK — A / Коробка</title>
+<link rel="stylesheet" href="mik.css">
+<style>
+.A .hl{margin-top:28px}
+.A .art{flex:1;min-height:0;margin:28px 0 24px;position:relative}
+.A .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.A .sub{margin-bottom:28px}
+body.s .A .sub{margin-bottom:32px}
+body.sq .A .art{margin:20px 0 18px} body.sq .A .sub{margin-bottom:22px} body.sq .A .hl{margin-top:20px}
+</style></head><body>
+<div class="canvas A">
+  <div class="top"><img src="assets/logo-horizontal-black.png" alt="MIK Design Workshop">
+    <div class="label">Дизайн интерьеров<br>Кишинёв, MD</div></div>
+  <div class="hl"><span data-fit>Из коробки</span><span data-fit>— в дом.</span></div>
+  <div class="art"><svg id="room"></svg></div>
+  <p class="sub">Планировка. Визуализация. Чертежи.</p>
+  <div class="cta"><b>Запись на консультацию —<br>пишите нам в личные</b><div class="dot">↗</div></div>
+</div>
+<script src="mik.js"></script>
+<script>
+window.build=function(){
+  const svg=document.getElementById('room'),W=svg.clientWidth,H=svg.clientHeight;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const bw=W*.44,bh=H*.50,cx=W*.5,x0=cx-bw/2,x1=cx+bw/2,y0=H*.14,yb=y0+bh;
+  const n=8,sw=8;let s='';
+  const P=(a)=>a.map(p=>p.join(',')).join(' ');
+  // planes
+  s+=`<polygon points="${P([[0,0],[W,0],[x1,y0],[x0,y0]])}" fill="#D4D4D4"/>`;           // ceiling
+  s+=`<polygon points="${P([[0,0],[x0,y0],[x0,yb],[0,H]])}" fill="#E8E8E8"/>`;           // left wall
+  s+=`<polygon points="${P([[W,0],[x1,y0],[x1,yb],[W,H]])}" fill="#E8E8E8"/>`;           // right wall
+  s+=`<rect x="${x0}" y="${y0}" width="${bw}" height="${bh}" fill="#fff"/>`;             // back wall
+  s+=`<polygon points="${P([[x0,yb],[x1,yb],[W,H],[0,H]])}" fill="#000"/>`;              // floor
+  // floor boards + depth lines
+  for(let i=1;i<n;i++){const t=i/n;s+=`<line x1="${x0+bw*t}" y1="${yb}" x2="${W*t}" y2="${H}" stroke="#6B6B6B" stroke-width="2"/>`}
+  [.18,.4,.68].forEach(t=>{const y=yb+(H-yb)*t,xl=x0*(1-t),xr=x1+(W-x1)*t;s+=`<line x1="${xl}" y1="${y}" x2="${xr}" y2="${y}" stroke="#6B6B6B" stroke-width="2"/>`});
+  // window on back wall
+  const wx=x0+bw*.08,wy=y0+bh*.14,ww=bw*.28,wh=bh*.46;
+  s+=`<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="#fff" stroke="#000" stroke-width="6"/><line x1="${wx+ww/2}" y1="${wy}" x2="${wx+ww/2}" y2="${wy+wh}" stroke="#000" stroke-width="4"/><line x1="${wx}" y1="${wy+wh*.4}" x2="${wx+ww}" y2="${wy+wh*.4}" stroke="#000" stroke-width="4"/>`;
+  // sofa: paper-filled, black-ruled, sits across the wall/floor line so it reads against the black floor
+  const sx=x0+bw*.30,sw2=bw*.62,sh=bh*.34,sy=yb-sh*.72,bk=sh*.5;
+  s+=`<rect x="${sx}" y="${sy}" width="${sw2}" height="${bk}" fill="#fff" stroke="#000" stroke-width="6"/>`;
+  s+=`<rect x="${sx-bw*.03}" y="${sy+bk*.7}" width="${sw2+bw*.06}" height="${sh-bk*.7}" fill="#fff" stroke="#000" stroke-width="6"/>`;
+  s+=`<line x1="${sx+sw2/2}" y1="${sy}" x2="${sx+sw2/2}" y2="${sy+bk}" stroke="#000" stroke-width="4"/>`;
+  // pendant lamp: black cord + orange square (the single accent)
+  const lx=x0+bw*.74,ls=Math.max(26,bw*.07);
+  s+=`<line x1="${lx}" y1="${y0}" x2="${lx}" y2="${y0+bh*.3}" stroke="#000" stroke-width="4"/><rect x="${lx-ls/2}" y="${y0+bh*.3}" width="${ls}" height="${ls}" fill="#FF3B00"/>`;
+  // wall/ceiling edges
+  s+=`<g stroke="#000" stroke-width="${sw}" stroke-linecap="square" fill="none">
+    <line x1="0" y1="0" x2="${x0}" y2="${y0}"/><line x1="${W}" y1="0" x2="${x1}" y2="${y0}"/>
+    <line x1="0" y1="${H}" x2="${x0}" y2="${yb}"/><line x1="${W}" y1="${H}" x2="${x1}" y2="${yb}"/>
+    <rect x="${x0}" y="${y0}" width="${bw}" height="${bh}"/>
+    <rect x="${sw/2}" y="${sw/2}" width="${W-sw}" height="${H-sw}"/></g>`;
+  svg.innerHTML=s;
+};
+</script></body></html>

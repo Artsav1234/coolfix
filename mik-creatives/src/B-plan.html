@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>MIK — B / План</title>
+<link rel="stylesheet" href="mik.css">
+<style>
+.B .hl{margin-top:28px}
+.B .plan{flex:1;min-height:0;margin:28px calc(-1*var(--pad)) 0;background:#000;color:#E8E8E8;position:relative;padding:28px 36px 24px;display:flex;flex-direction:column}
+.B .plan svg{flex:1;min-height:0;width:100%;display:block}
+.B .plan .cap{display:flex;justify-content:space-between;align-items:baseline;color:#E8E8E8;margin-bottom:10px;flex:none}
+.B .plan .cap .label{font-size:20px}
+.B .cta{margin-top:0;border-top:4px solid #E8E8E8}
+body.sq .B .cap{display:none} body.sq .B .hl{margin-top:16px} body.sq .B .plan{margin-top:20px;padding:20px 32px 14px}
+body.s .B .plan{padding-bottom:36px}
+svg text{font-family:Garet,sans-serif}
+</style></head><body>
+<div class="canvas B">
+  <div class="top"><img src="assets/logo-horizontal-black.png" alt="MIK Design Workshop">
+    <div class="label">Дизайн интерьеров<br>Кишинёв, MD</div></div>
+  <div class="hl"><span data-fit>Каждый метр</span><span data-fit>работает.</span></div>
+  <div class="plan">
+    <div class="cap"><span class="label">План / М 1:100</span><span class="label">01 — Точка вида на 3D</span></div>
+    <svg id="plan" viewBox="40 34 880 616" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+  <div class="cta"><b>Запись на консультацию —<br>пишите нам в личные</b><div class="dot">↗</div></div>
+</div>
+<script src="mik.js"></script>
+<script>
+window.build=function(){
+  const W='#E8E8E8',O='#FF3B00',wall=14;
+  let s='';
+  const L=(x1,y1,x2,y2,sw=wall,c=W)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${sw}" stroke-linecap="square"/>`;
+  const R=(x,y,w,h,sw=4,fill='none',c=W)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${c}" stroke-width="${sw}"/>`;
+  // outer walls (x 60–840, y 50–590)
+  s+=L(60,50,840,50)+L(840,50,840,590)+L(840,590,60,590)+L(60,590,60,50);
+  // partitions with door gaps
+  s+=L(470,50,470,190)+L(470,260,470,300);               // living | bedroom (door 190–260)
+  s+=L(470,300,560,300)+L(630,300,840,300);              // bedroom floor (door 560–630)
+  s+=L(650,300,650,380)+L(650,450,650,590);              // hall | bath  (door 380–450)
+  s+=L(470,300,470,590,wall);                             // living | hall
+  // door leaves (straight, 45°)
+  const leaf=(x1,y1,x2,y2)=>L(x1,y1,x2,y2,3);
+  s+=leaf(470,190,430,150)+leaf(560,300,600,340)+leaf(650,450,610,410);
+  // windows: knock out wall, double hairline
+  const win=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000"/>`+
+    (w>h?L(x,y+h/2-4,x+w,y+h/2-4,2)+L(x,y+h/2+4,x+w,y+h/2+4,2):L(x+w/2-4,y,x+w/2-4,y+h,2)+L(x+w/2+4,y,x+w/2+4,y+h,2));
+  s+=win(120,40,200,20)+win(560,40,200,20)+win(830,420,20,110);
+  // furniture — outlines only
+  s+=R(110,470,230,80)+R(110,470,230,26);                             // sofa + back
+  s+=R(160,385,130,50);                                               // coffee table
+  s+=R(76,80,64,230)+R(76,80,64,64);                                  // kitchen run + sink
+  s+=R(210,100,150,80);                                               // dining table
+  s+=R(560,80,240,130)+R(578,94,80,36)+R(702,94,80,36);              // bed + pillows
+  s+=R(490,70,40,150);                                                // wardrobe
+  s+=R(690,320,134,70)+R(690,520,50,50);                              // bath, wc
+  // dimensions
+  const dim=(x1,y1,x2,y2,t,hor)=>{let d=L(x1,y1,x2,y2,2);
+    d+=hor?L(x1,y1-14,x1,y1+14,2)+L(x2,y2-14,x2,y2+14,2)+L(x1-9,y1+9,x1+9,y1-9,3)+L(x2-9,y2+9,x2+9,y2-9,3)
+          :L(x1-14,y1,x1+14,y1,2)+L(x2-14,y2,x2+14,y2,2)+L(x1-9,y1+9,x1+9,y1-9,3)+L(x2-9,y2+9,x2+9,y2-9,3);
+    return d;};
+  s+=dim(60,624,840,624,'',true);
+  s+=`<rect x="404" y="609" width="92" height="30" fill="#000"/><text x="450" y="632" text-anchor="middle" font-size="22" font-weight="900" fill="${W}" letter-spacing="1.5">7 800</text>`;
+  s+=dim(884,50,884,590,'',false);
+  s+=`<rect x="868" y="290" width="32" height="70" fill="#000" transform="rotate(0)"/><text transform="translate(892 325) rotate(-90)" text-anchor="middle" font-size="22" font-weight="900" fill="${W}" letter-spacing="1.5">5 400</text>`;
+  // room labels
+  const lab=(x,y,n,a)=>`<text x="${x}" y="${y}" font-size="21" font-weight="900" fill="${W}" letter-spacing="2.5">${n}</text><text x="${x}" y="${y+26}" font-size="20" font-weight="400" fill="${W}">${a}</text>`;
+  s+=lab(170,300,'ГОСТИНАЯ + КУХНЯ','22,1 м²');
+  s+=lab(560,248,'СПАЛЬНЯ','9,6 м²');
+  s+=lab(492,470,'ПРИХ.','5,0 м²')+lab(674,440,'С/У','5,3 м²');
+  // the one accent: camera callout
+  s+=`<rect x="300" y="404" width="44" height="44" fill="${O}"/><text x="322" y="435" text-anchor="middle" font-size="22" font-weight="900" fill="#000">01</text>`;
+  document.getElementById('plan').innerHTML=s;
+};
+</script></body></html>
