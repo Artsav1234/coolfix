@@ -1,0 +1,27 @@
+{
+  "out": "../out/text_overlay_demo.mp4",
+  "crossfade": 0.4,
+  "audio": "../out/mix_demo.m4a",
+  "style": {
+    "font_bold": null,
+    "font_regular": null,
+    "size": 84,
+    "color": "#FFFFFF",
+    "accent": "#FF3B00",
+    "anim": "rise",
+    "in": 0.6,
+    "out": 0.4,
+    "stagger": 0.12
+  },
+  "clips": [
+    {"path": "media/clip1.mp4", "start": 0, "dur": 4},
+    {"path": "media/photo.jpg", "dur": 3.5, "zoom": 1.08},
+    {"path": "media/clip3.mp4", "start": 0.5, "dur": 3.5}
+  ],
+  "captions": [
+    {"text": "Рендер против реальности", "start": 0.3, "end": 3.6, "pos": "top", "size": 104, "highlight": ["реальности"]},
+    {"text": "Квартира 55 м², Кишинёв", "start": 1.2, "end": 3.6, "pos": "bottom", "size": 56, "weight": "regular", "plate": "#0A0A0AB3"},
+    {"text": "Так было в проекте…", "start": 3.9, "end": 7.0, "pos": "center", "align": "center", "plate": true},
+    {"text": "Пришлите план квартиры в Direct", "start": 7.4, "pos": "bottom", "size": 72, "highlight": ["Direct"], "plate": "#0A0A0ACC", "anim": "fade"}
+  ]
+}

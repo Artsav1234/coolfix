@@ -1,0 +1,17 @@
+{
+  "out": "../out/cover_demo.png",
+  "background": "media/photo.jpg",
+  "focus": [0.5, 0.5],
+  "darken": 0.5,
+  "font_bold": null,
+  "font_regular": null,
+  "label": "КЕЙС · 55 м²",
+  "title": "Рендер против реальности",
+  "highlight": ["реальности"],
+  "title_size": 132,
+  "subtitle": "Как выглядит квартира через 4 месяца после проекта",
+  "align": "left",
+  "valign": "center",
+  "colors": {"text": "#FFFFFF", "accent": "#FF3B00", "label_bg": "#FF3B00", "label_text": "#FFFFFF", "sub": "#E6E6E6"},
+  "logo": null
+}
