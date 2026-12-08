@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Garet;src:url(garet/Garet-Book.ttf);font-weight:400}
+@font-face{font-family:Garet;src:url(garet/Garet-Heavy.ttf);font-weight:900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;display:none}
+.sc{position:absolute;inset:0;display:none}
+.blk{position:absolute;font-family:Garet,sans-serif;-webkit-font-smoothing:antialiased}
+.i{opacity:0}
+.ln{display:flex;width:fit-content;margin-bottom:6px}
+.sg{white-space:pre;padding:.06em .2em .1em}
+.k{background:#000;color:#fff}.o{background:#FF3B00;color:#fff}.w{background:#fff;color:#000}
+.center{text-align:center}.center .ln{margin-left:auto;margin-right:auto}
+.num{font:900 340px/1.0 Garet,sans-serif;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
+.mn{font:900 84px/1.14 Garet,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.kk{font:900 34px/1.3 Garet,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.subm{font:900 30px/1.55 Garet,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.cta{font:900 50px/1.2 Garet,sans-serif;letter-spacing:-.01em}
+.hd{font:900 38px/1.3 Garet,sans-serif;letter-spacing:.08em}
+.rule{width:180px;height:8px;background:#FF3B00}
+.logo{display:block;width:600px;height:600px;margin:0 auto}
+</style></head><body><img id="bg"><div id="root"></div>
+<script>
+const B=[0,5.5,10.5,15.5,20.5,25.5,30.5,36.5];
+const MAXW=960;
+// item: [cls, text, delay, style, bar]  bar: k black / w white
+const SC=[
+{it:[['num','[[90 м².]]',.05,'','k'],['mn','И ни одного случайного решения.',.17,'margin-top:14px;font-size:72px','k'],['rule','',.29,'margin-top:26px'],['subm','Дизайн-проект квартиры в Кишинёве.',.41,'margin-top:24px','k']]},
+{y:560,it:[['kk','Нестандартная планировка?',.05,'','w'],['mn','Пространство работает [[на вас.]]',.17,'margin-top:14px','k'],['rule','',.29,'margin-top:26px'],['subm','Грамотная планировка и продуманная расстановка мебели.',.41,'margin-top:24px;max-width:840px','k']]},
+{it:[['kk','Не просто красивый интерьер.',.05,'','w'],['mn','[[Функциональность]] в каждой детали.',.17,'margin-top:14px','k'],['rule','',.29,'margin-top:26px'],['subm','Эргономика, хранение и продуманные бытовые решения.',.41,'margin-top:24px;max-width:840px','k']]},
+{it:[['mn','Больше [[возможностей.]]',.05,'','k'],['kk','Без лишних метров.',.17,'margin-top:14px','w'],['rule','',.29,'margin-top:26px'],['subm','Продуманная конфигурация санузлов и организация пространства.',.41,'margin-top:24px;max-width:840px','k']]},
+{y:720,it:[['mn','Эстетика без [[переплаты.]]',.05,'','k'],['subm','Материалы, которые создают дорогой образ интерьера.',.17,'margin-top:26px;max-width:840px','k']]},
+{it:[['mn','Каждый метр.',.05,'','k'],['mn','[[Каждая деталь.]]',.17,'','k'],['subm','С заботой о вашем комфорте.',.29,'margin-top:22px','k']]},
+{end:true,it:[['kk','Планируете ремонт?',.0,'font-size:32px','w'],['mn','Начните с грамотного [[дизайн-проекта.]]',.4,'font-size:66px;margin-top:14px','k'],['logo','',.9,'margin-top:36px'],['cta','Напишите [[«ПРОЕКТ»]] в Direct.',1.5,'margin-top:34px','k'],['hd','@mikdesign.workshop',1.9,'margin-top:14px','w']]},
+];
+function measure(text,cls,size){const s=document.createElement('span');s.className=cls;s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-size:'+size+'px';s.textContent=text;document.body.appendChild(s);const w=s.getBoundingClientRect().width;s.remove();return w}
+function parse(txt){const out=[];let ac=false;txt.split(/(\[\[|\]\])/).forEach(p=>{if(p==='[[')ac=true;else if(p===']]')ac=false;else p.split(/\s+/).filter(Boolean).forEach(w=>out.push({t:w,ac}))});return out}
+const root=document.getElementById('root');
+function buildText(e,cls,txt,bar,maxw,base){
+  const words=parse(txt);
+  const upper=(cls==='num'||cls==='mn'||cls==='kk'||cls==='subm');
+  const widest=cls==='num'?measure(words.map(w=>w.t).join(' '),cls,100):Math.max(...words.map(w=>measure(w.t,cls,100)));
+  const size=Math.min(base,maxw/(widest/100+0.4));
+  e.style.fontSize=size+'px';
+  // measure line breaks
+  const m=document.createElement('div');m.className=cls;
+  m.style.cssText='position:absolute;visibility:hidden;left:0;top:0;font-size:'+size+'px;width:'+(maxw-0.4*size)+'px;'+(cls==='num'?'white-space:nowrap;':'text-wrap:balance;');
+  words.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w.t;m.appendChild(s);m.appendChild(document.createTextNode(' '))});
+  document.body.appendChild(m);
+  const sp=[...m.querySelectorAll('span')];let lines=[],lastTop=null;
+  sp.forEach((s,i)=>{const tp=Math.round(s.getBoundingClientRect().top);if(lastTop===null||Math.abs(tp-lastTop)>size*0.4){lines.push([]);lastTop=tp}lines[lines.length-1].push(words[i])});
+  m.remove();
+  lines.forEach(ws=>{
+    const ln=document.createElement('div');ln.className='ln';
+    const segs=[];ws.forEach(w=>{const s=segs[segs.length-1];if(s&&s.ac===w.ac)s.t+=' '+w.t;else segs.push({ac:w.ac,t:w.t})});
+    segs.forEach((g,k)=>{const sg=document.createElement('span');sg.className='sg '+(g.ac?'o':bar);sg.textContent=g.t+(k<segs.length-1?' ':'');ln.appendChild(sg)});
+    e.appendChild(ln)});
+}
+function build(){
+ SC.forEach((s,i)=>{s.t0=B[i];s.t1=B[i+1];
+  const wrap=document.createElement('div');wrap.className='sc';wrap.style.display='block';
+  const blk=document.createElement('div');blk.className='blk'+(s.end?' center':'');
+  Object.assign(blk.style,{left:s.end?'0px':'60px',top:(s.end?262:(s.y||250))+'px',width:s.end?'1080px':MAXW+'px'});
+  s.els=s.it.map(([cls,txt,d,st,bar])=>{const e=document.createElement('div');e.className='i '+cls;e.style.cssText=st||'';
+    if(cls==='logo'){e.outerHTML;e.innerHTML='<img class="logo" src="assets/logo-square-black.png">'}
+    else if(cls==='rule'){}
+    else{const base=parseFloat((st||'').match(/font-size:([\d.]+)px/)?.[1])||({num:340,mn:84,kk:34,subm:30,cta:50,hd:38})[cls];
+      const mw=e.style.maxWidth?parseFloat(e.style.maxWidth):(s.end?940:MAXW);
+      buildText(e,cls,txt,bar,mw,base);
+      if(cls==='cta'||cls==='hd'){/* keep case */}
+    }
+    blk.appendChild(e);return e});
+  wrap.appendChild(blk);root.appendChild(wrap);s.wrap=wrap;wrap.style.display='none';
+ });
+}
+const FIN=.12,FOUT=.12;
+window.setT=function(t){
+ SC.forEach(s=>{
+  const on=t>=s.t0-0.01&&t<s.t1+0.01;s.wrap.style.display=on?'block':'none';if(!on)return;
+  const o=s.end?1:Math.min(Math.max((s.t1-t)/FOUT,0),1);
+  s.it.forEach(([cls,txt,d],k)=>{const p=Math.min(Math.max((t-(s.t0+d))/FIN,0),1);s.els[k].style.opacity=(p*o).toFixed(3)});
+ });
+};
+window.setBg=function(src){const b=document.getElementById('bg');if(src){b.src=src;b.style.display='block'}else b.style.display='none'};
+document.fonts.load('900 20px Garet').then(()=>document.fonts.load('400 20px Garet')).then(()=>document.fonts.ready).then(build);
+</script></body></html>

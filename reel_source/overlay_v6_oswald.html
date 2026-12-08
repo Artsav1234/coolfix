@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:OS;font-weight:500;src:url(fonts/oswald-cyrillic-500-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:OS;font-weight:500;src:url(fonts/oswald-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:OS;font-weight:600;src:url(fonts/oswald-cyrillic-600-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:OS;font-weight:600;src:url(fonts/oswald-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:OS;font-weight:700;src:url(fonts/oswald-cyrillic-700-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:OS;font-weight:700;src:url(fonts/oswald-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:MS;font-weight:500;src:url(fonts/montserrat-cyrillic-500-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:MS;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:MS;font-weight:600;src:url(fonts/montserrat-cyrillic-600-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:MS;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:MS;font-weight:800;src:url(fonts/montserrat-cyrillic-800-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:MS;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;display:none}
+#veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,13,.66),rgba(22,17,13,.58) 55%,rgba(22,17,13,.66));opacity:0}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.scrim{position:absolute;left:0;top:0;width:1080px;opacity:0}
+.blk{position:absolute;color:#fff;-webkit-font-smoothing:antialiased;text-shadow:0 2px 20px rgba(0,0,0,.28)}
+.i{opacity:0;will-change:opacity,transform}
+:root{--ac:#E0754A;--ab:#E0754A;--abt:#fff}
+.ac{color:var(--ac)}
+.num{font:700 340px/.92 OS,sans-serif;white-space:nowrap;letter-spacing:-.01em}
+.mn{font:600 114px/1.13 OS,sans-serif;text-transform:uppercase;text-wrap:balance}
+.kk{font:500 48px/1.2 OS,sans-serif;text-transform:uppercase;letter-spacing:.1em}
+.sub{font:500 38px/1.35 OS,sans-serif;text-transform:uppercase;letter-spacing:.1em}
+.subm{font:500 31px/1.4 OS,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.kks{font:500 34px/1.2 OS,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.8)}
+.rule{width:180px;height:6px;background:var(--ac)}
+.cta{font:500 64px/1.15 OS,sans-serif;letter-spacing:.03em;text-align:center}
+.cta b{font-weight:600;display:inline-block;background:var(--ab);color:var(--abt);padding:2px 20px 5px;margin:0 6px;text-shadow:none}
+.hd{font:600 50px/1.2 MS,sans-serif;letter-spacing:.06em;text-align:center}
+.logo{width:600px;height:600px;box-sizing:border-box;border:7px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin:0 auto;color:#fff}
+.logo span{display:block;white-space:nowrap;line-height:.9;font-family:MS,sans-serif;font-weight:800;letter-spacing:-.03em}
+</style></head><body><img id="bg"><div id="veil"></div><div id="root"></div>
+<script>
+// scene boundaries (26 s)
+const B=[0,5.5,10.5,15.5,20.5,25.5,30.5,36.5];
+const MAXW=940;
+const SC=[
+{it:[['num','[[90 м².]]',.05,'z'],['mn','И ни одного случайного решения.',.15,'font-size:86px;margin-top:18px'],['rule','',.2,'margin-top:30px'],['subm','Дизайн-проект квартиры в Кишинёве.',.3,'margin-top:26px']]},
+{y:560,it:[['kks','Нестандартная планировка?',.05],['mn','Пространство работает [[на вас.]]',.15,'margin-top:14px'],['rule','',.2,'margin-top:30px'],['subm','Грамотная планировка и продуманная расстановка мебели.',.3,'margin-top:26px;max-width:760px']]},
+{it:[['kks','Не просто красивый интерьер.',.05],['mn','[[Функциональность]] в каждой детали.',.15,'margin-top:14px'],['rule','',.2,'margin-top:30px'],['subm','Эргономика, хранение и продуманные бытовые решения.',.3,'margin-top:26px;max-width:760px']]},
+{it:[['mn','Больше [[возможностей.]]',.05],['kk','Без лишних метров.',.15,'margin-top:14px;letter-spacing:.08em;font-size:40px'],['rule','',.2,'margin-top:30px'],['subm','Продуманная конфигурация санузлов и организация пространства.',.3,'margin-top:26px;max-width:760px']]},
+{y:720,it:[['mn','Эстетика без [[переплаты.]]',.05],['sub','Материалы, которые создают дорогой образ интерьера.',.2,'margin-top:20px']]},
+{it:[['mn','Каждый метр.',.05],['mn','[[Каждая деталь.]]',.15],['sub','С заботой о вашем комфорте.',.3,'margin-top:16px']]},
+{end:true,it:[['kk','Планируете ремонт?',.1,'text-align:center;font-size:46px'],['mn','Начните с грамотного [[дизайн-проекта.]]',.3,'text-align:center;font-size:80px;margin:8px auto 0;max-width:900px'],['logo','',.6,'margin-top:40px'],['cta','Напишите <b>«ПРОЕКТ»</b> в Direct.',1.0,'margin-top:42px'],['hd','@mikdesign.workshop',1.3,'margin-top:22px']]},
+];
+function measure(text,cls,size){const s=document.createElement('span');s.className=cls;s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-size:'+size+'px';s.textContent=text;document.body.appendChild(s);const w=s.getBoundingClientRect().width;s.remove();return w}
+const root=document.getElementById('root');
+function build(){
+ SC.forEach((s,i)=>{s.t0=B[i];s.t1=B[i+1];
+  const wrap=document.createElement('div');wrap.className='sc';
+  const scrim=document.createElement('div');scrim.className='scrim';
+  const blk=document.createElement('div');blk.className='blk';
+  Object.assign(blk.style,{left:s.end?'0px':'70px',top:(s.end?262:(s.y||250))+'px',width:s.end?'1080px':MAXW+'px'});
+  s.els=s.it.map(([cls,txt,d,st])=>{const e=document.createElement('div');e.className='i '+cls;e.style.cssText=(st&&st!=='z')?st:'';
+   if(cls==='logo'){e.innerHTML='<div class="logo"><span>MIK</span><span>DESIGN</span><span>WORKSHOP</span></div>'}
+   else if(cls==='cta')e.innerHTML=txt;else e.innerHTML=txt.replace(/\[\[(.+?)\]\]/g,'<span class="ac">$1</span>');
+   blk.appendChild(e);return e});
+  wrap.appendChild(scrim);wrap.appendChild(blk);root.appendChild(wrap);wrap.style.display='block';s.wrap=wrap;s.blk=blk;s.scrim=scrim;
+  // font fitting
+  s.it.forEach(([cls,txt0],k)=>{const txt=txt0.replace(/\[\[|\]\]/g,'');const e=s.els[k];
+   if(cls==='mn'||cls==='kk'){const cur=parseFloat(e.style.fontSize)||({mn:114,kk:48})[cls];
+     const maxw=(s.end?900:MAXW);const widest=Math.max(...txt.toUpperCase().split(' ').map(w=>measure(w,cls,100)));
+     e.style.fontSize=Math.min(cur,100*maxw/widest*0.985)+'px'}
+   if(cls==='num'){const w=measure(txt,'num',100);e.style.fontSize=Math.min(340,100*MAXW/w)+'px'}
+  });
+  if(s.end){const l=blk.querySelector('.logo');l.querySelectorAll('span').forEach(sp=>{sp.style.fontSize='100px';const w=sp.getBoundingClientRect().width;sp.style.fontSize=(100*450/w)+'px'})}
+  const bottom=blk.getBoundingClientRect().bottom; wrap.style.display='none';
+  if(s.y){const top=s.y-240,h=bottom-s.y+480;s.scrim.style.top=top+'px';s.scrim.style.height=h+'px';
+   s.scrim.style.background='linear-gradient(180deg,rgba(20,15,11,0) 0%,rgba(20,15,11,.66) 30%,rgba(20,15,11,.66) 66%,rgba(20,15,11,0) 100%)';return}
+  s.scrim.style.height=(bottom+300)+'px';
+  s.scrim.style.background='linear-gradient(180deg,rgba(20,15,11,.78) 0%,rgba(20,15,11,.68) '+Math.round(bottom/(bottom+300)*100*0.75)+'%,rgba(20,15,11,.40) '+Math.round(bottom/(bottom+300)*100)+'%,rgba(20,15,11,0) 100%)';
+ });
+}
+const ease=x=>1-Math.pow(1-x,3);
+const FIN=.5,FOUT=.4,RISE=16;
+window.setT=function(t){
+ const last=SC[SC.length-1];
+ document.getElementById('veil').style.opacity=t>=last.t0?Math.min(Math.max((t-last.t0)/0.8,0),1):0;
+ SC.forEach(s=>{
+  const on=t>=s.t0-0.01&&t<s.t1+0.01; s.wrap.style.display=on?'block':'none'; if(!on)return;
+  const o=s.end?1:Math.min(Math.max((s.t1-0.1-t)/FOUT,0),1);
+  s.scrim.style.opacity=s.end?0:(ease(Math.min(Math.max((t-s.t0)/0.5,0),1))*o).toFixed(3);
+  s.it.forEach(([cls,txt,d],k)=>{const p=Math.min(Math.max((t-(s.t0+d))/FIN,0),1);const e=s.els[k];
+   e.style.opacity=(ease(p)*o).toFixed(3);e.style.transform='translateY('+((1-ease(p))*RISE).toFixed(1)+'px)'});
+ });
+};
+window.setAccent=function(c){const r=document.documentElement.style;r.setProperty('--ac',c);r.setProperty('--ab',c);const n=parseInt(c.slice(1),16),R=n>>16,G=(n>>8)&255,Bb=n&255;const L=(0.2126*R+0.7152*G+0.0722*Bb)/255;r.setProperty('--abt',L>0.62?'#1a1612':'#fff')};
+window.setBg=function(src){const b=document.getElementById('bg');if(src){b.src=src;b.style.display='block'}else b.style.display='none'};
+document.fonts.ready.then(build);
+</script></body></html>
