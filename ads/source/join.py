@@ -11,5 +11,4 @@ def join(files,out,audio,xf=0.25):
     cmd+=["-filter_complex",";".join(fc),"-map",v]+(["-map",a,"-c:a","aac","-b:a","160k"] if audio else [])
     cmd+=["-c:v","libx264","-crf","16","-preset","slow","-pix_fmt","yuv420p","-movflags","+faststart",out]
     subprocess.run(cmd,check=True); print(out,round(acc,2))
-join([f"n_s{i}.mp4" for i in range(1,7)],"new_full_ad.mp4",True)
-join([f"n_h{i}.mp4" for i in range(1,6)],"new_ad_v2.mp4",False)
+join([f"n_s{i}.mp4" for i in range(1,7)],"reklama_full_bez_muzyki.mp4",False)
