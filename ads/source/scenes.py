@@ -101,9 +101,11 @@ def package(video,dur,label,price,desc,items,y0,scrim_a,note=None,badge=None,spe
         bd=(bt,bt.w+52,54)
     T=dict(row0=2.6 if not final else 2.5,step=0.55 if not final else 0.7)
     def ov(b,t):
-        lab.wipe(b,eo(seg(t,0.20,0.6),3))
+        fo=1.0
+        if final: fo=1-eio(seg(t,final['out'],0.55))
+        lab.wipe(b,eo(seg(t,0.20,0.6),3),a=fo)
         p=eo(seg(t,0.55,0.5),3)
-        if p>0: rect(b,LEFT,y0+64,LEFT+150*p,y0+68,RED)
+        if p>0: rect(b,LEFT,y0+64,LEFT+150*p,y0+68,RED,fo)
         if bd:
             bt,bw,bh=bd; a=eo(seg(t,0.7,0.5),3)
             if a>0:
@@ -113,8 +115,6 @@ def package(video,dur,label,price,desc,items,y0,scrim_a,note=None,badge=None,spe
         pre.fade(b,eo(seg(t,0.65,0.5)),rise=14)
         numt.up(b,eo(seg(t,0.75,0.8)))
         suf.fade(b,eo(seg(t,1.15,0.55)),rise=14)
-        fo=1.0
-        if final: fo=1-eio(seg(t,final['out'],0.55))
         for k,d in enumerate(dls): d.fade(b,eo(seg(t,1.45+0.15*k,0.6)),a=fo,rise=16)
         ga=eo(seg(t,T['row0']-0.55,0.5),2)*fo
         glass.draw(b,ga)
@@ -133,7 +133,7 @@ def package(video,dur,label,price,desc,items,y0,scrim_a,note=None,badge=None,spe
         if note:
             s=T['row0']+T['step']*len(rows)+0.3; p=eo(seg(t,s,0.6),3)
             if p>0:
-                rect(b,80,note_bar[1],86,note_bar[1]+note_bar[2]*p,RED)
+                rect(b,80,note_bar[1],86,note_bar[1]+note_bar[2]*p,WHITE,0.85)
                 for k,nl_ in enumerate(notes): nl_.fade(b,eo(seg(t,s+0.1+0.12*k,0.6)),rise=14)
         if final: final['draw'](b,t)
     sc=make_scrim(330,1480,scrim_a)
@@ -161,7 +161,7 @@ def scene5():
     b1=Txt("Мы сопровождаем проект",bf,112,1128,fill=SOFT); b2=Txt("до последней детали.",bf,112,1182,fill=SOFT)
     def draw(b,t):
         s=6.1; p=eo(seg(t,s,0.6),3)
-        if p>0: rect(b,80,826,86,826+404*p,RED)
+        if p>0: rect(b,80,826,86,826+404*p,WHITE,0.85)
         for k,l in enumerate((l1,l2,l3)): l.up(b,eo(seg(t,s+0.15+0.14*k,0.8)))
         for k,l in enumerate((b1,b2)): l.fade(b,eo(seg(t,s+0.75+0.15*k,0.7)),rise=16)
     return package(S+"v5.mov",8.0,"ПАКЕТ 03 — PREMIUM","23",

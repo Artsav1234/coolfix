@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W,H=1080,1920; FPS=30
 IN="/usr/share/fonts/opentype/inter/"; MO="/usr/share/fonts/truetype/jetbrains-mono/"
 def F(p,s): return ImageFont.truetype(p,s)
-WHITE=(255,255,255,255); RED=(238,64,28,255); SOFT=(255,255,255,215)
+WHITE=(255,255,255,255); RED=(212,59,27,255); SOFT=(255,255,255,215)
 def fit(path,text,target,track=0):
     lo,hi=10,400
     for _ in range(30):
@@ -162,8 +162,10 @@ def make_scrim(y0,y1,amax,soft=140):
 
 # ---------- render ----------
 def render(src,out,dur,overlay,start=0.0,speed=1.0,scrim=None,scrim_t=(0.1,0.7),audio_fade=0.3,still=None,audio=True,bg=(18,20,22)):
+    gen=src if callable(src) else None
+    if gen: src=None
     cap=cv2.VideoCapture(src) if src else None; fr=[]
-    if src is None: fr=[np.full((H,W,3),bg[::-1],np.uint8)]
+    if src is None and not gen: fr=[np.full((H,W,3),bg[::-1],np.uint8)]
     while cap is not None:
         ok,f=cap.read()
         if not ok: break
@@ -180,7 +182,7 @@ def render(src,out,dur,overlay,start=0.0,speed=1.0,scrim=None,scrim_t=(0.1,0.7),
         return f
     def frame(i):
         t=i/FPS
-        base=Image.fromarray(cv2.cvtColor(get(i),cv2.COLOR_BGR2RGB)).convert("RGBA")
+        base=gen(t).convert("RGBA") if gen else Image.fromarray(cv2.cvtColor(get(i),cv2.COLOR_BGR2RGB)).convert("RGBA")
         if scrim is not None: comp(base,scrim,0,0,eo(seg(t,*scrim_t),2))
         overlay(base,t); return base
     if still is not None:

@@ -48,7 +48,7 @@ def h3():
     rows=[]
     for i,(ic,tx) in enumerate(items):
         cy=cy0+30+rh*(i+0.5)
-        rows.append((icon(ic,84),cy,Txt(f"0{i+1}",nf,258,cy+9,shadow=False,fill=RED),Txt(tx,tf,330,cy+15,shadow=False)))
+        rows.append((icon(ic,84),cy,Txt(f"0{i+1}",nf,258,cy+9,shadow=False,fill=SOFT),Txt(tx,tf,330,cy+15,shadow=False)))
     nf2=F(IN+"Inter-Italic.otf",34)
     note=["Всё необходимое, чтобы строители могли","реализовать ремонт по готовому проекту."]
     ny=cy0+ch+80; nl=[Txt(l,nf2,112,ny+k*44,fill=SOFT) for k,l in enumerate(note)]
@@ -65,7 +65,7 @@ def h3():
             n.fade(b,p,rise=14); tx.fade(b,p,rise=16)
         s=0.9+0.8*4+0.1; p=eo(seg(t,s,0.6),3)
         if p>0:
-            rect(b,80,ny-32,86,ny-32+100*p,RED)
+            rect(b,80,ny-32,86,ny-32+100*p,WHITE,0.85)
             for k,l in enumerate(nl): l.fade(b,eo(seg(t,s+0.1+0.12*k,0.6)),rise=14)
     return dict(src=S+"v3.mov",dur=6.0,speed=5.0/6.0,overlay=ov,scrim=make_scrim(380,1300,0.42),**NOA)
 
@@ -77,7 +77,7 @@ def h4():
     c2=Txt("10+",bf,560,1060,feat=["tnum"]); c2l=Txt("ЛЕТ ОПЫТА",mf,564,1115,track=6)
     def ov(b,t):
         p=eo(seg(t,0.15,0.5),3)
-        if p>0: rect(b,LEFT,470,LEFT+150*p,474,RED)
+        if p>0: rect(b,LEFT,470,LEFT+150*p,474,WHITE,0.85)
         for k,l in enumerate((l1,l2,l3)): l.up(b,eo(seg(t,0.3+0.14*k,0.8)))
         line_h(b,LEFT,RIGHT,880,eo(seg(t,1.3,0.8),3),a=120)
         c1.up(b,eo(seg(t,1.7,0.8))); c1l.fade(b,eo(seg(t,2.0,0.5)),rise=10)
